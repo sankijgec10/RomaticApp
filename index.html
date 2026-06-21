@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanket ❤️ Meghna</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{
+min-height:100vh;display:flex;justify-content:center;align-items:center;
+background:linear-gradient(135deg,#ff5f9e,#ff8fb1,#ffc2d1);overflow:hidden}
+.card{
+width:92%;max-width:550px;background:rgba(255,255,255,.22);
+backdrop-filter:blur(14px);padding:28px;border-radius:24px;
+text-align:center;color:white;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.page{display:none}.active{display:block}
+button{border:none;border-radius:14px;padding:14px 20px;cursor:pointer}
+.primary{background:white;color:#ff4f87;font-weight:bold}
+.secondary{background:#ff4f87;color:white}
+input[type=date]{width:100%;padding:14px;border:none;border-radius:12px;margin:15px 0}
+.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.choice,.food{
+background:white;color:#ff4f87;padding:16px;border-radius:14px;
+font-weight:bold;min-height:80px}
+.selected{background:#ff4f87!important;color:white!important}
+.progress{margin-bottom:16px}
+.summary{line-height:2;margin-top:20px}
+.whatsapp{background:#25D366;color:white;margin-top:20px}
+.heart{position:fixed;animation:float 8s linear infinite}
+@keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-100px)}}
+.confetti{position:fixed;width:10px;height:10px;animation:fall 3s linear forwards}
+@keyframes fall{from{transform:translateY(-100px)}to{transform:translateY(100vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+
+<div class="card">
+
+<div class="page active" id="page0">
+<h1>❤️ Hi Meghna ❤️</h1><br>
+<p>Someone special has a question for you...<br><br>Ready for a little surprise?<br><br>— Sanket</p><br>
+<button class="primary" onclick="nextPage()">Let's See 👀</button>
+</div>
+
+<div class="page" id="page1">
+<div class="progress">Step 1 of 4</div>
+<h2>Will you go on a date with me? ❤️</h2><br>
+<button class="primary" onclick="nextPage()">Yes ❤️</button>
+<button id="noBtn" class="secondary">No 🙈</button>
+</div>
+
+<div class="page" id="page2">
+<div class="progress">Step 2 of 4</div>
+<h2>When are you free? 📅</h2>
+<input type="date" id="date">
+<button class="primary" onclick="nextPage()">Next →</button>
+</div>
+
+<div class="page" id="page3">
+<div class="progress">Step 3 of 4</div>
+<h2>What time works best? ⏰</h2>
+<div class="option-grid">
+<button class="choice" onclick="selectTime(this,'Evening 7:00 PM')">🌇 Evening 7:00 PM</button>
+<button class="choice" onclick="selectTime(this,'Night 8:30 PM')">🌙 Night 8:30 PM</button>
+<button class="choice" onclick="selectTime(this,'Late Night 10:30 PM')">✨ Late Night 10:30 PM</button>
+</div><br>
+<button class="primary" onclick="goToFoodPage()">Next →</button>
+</div>
+
+<div class="page" id="page4">
+<div class="progress">Step 4 of 4</div>
+<h2>What are we feeling? 🍽️</h2>
+<p>Select one or more 😋</p>
+<div class="option-grid">
+<button class="food" onclick="toggleFood(this,'Sushi 🍣')">🍣 Sushi</button>
+<button class="food" onclick="toggleFood(this,'Pasta 🍝')">🍝 Pasta</button>
+<button class="food" onclick="toggleFood(this,'Pizza 🍕')">🍕 Pizza</button>
+<button class="food" onclick="toggleFood(this,'Biriyani 🍛')">🍛 Biriyani</button>
+<button class="food" onclick="toggleFood(this,'Kebabs 🍢')">🍢 Kebabs</button>
+<button class="food" onclick="toggleFood(this,'Tacos 🌮')">🌮 Tacos</button>
+<button class="food" onclick="toggleFood(this,'Ramen 🍜')">🍜 Ramen</button>
+<button class="food" onclick="toggleFood(this,'Burgers 🍔')">🍔 Burgers</button>
+<button class="food" onclick="toggleFood(this,'Dessert 🍰')">🍰 Dessert</button>
+</div><br>
+<button class="primary" onclick="finishDate()">Submit ❤️</button>
+</div>
+
+<div class="page" id="page5">
+<h1>🎉 IT'S A DATE 🎉</h1>
+<p>Something Wonderful Is Coming ✨</p>
+<div class="summary">
+📅 <span id="showDate"></span><br>
+⏰ <span id="showTime"></span><br>
+🍽️ <span id="showFood"></span>
+</div>
+<button class="whatsapp" onclick="sendWhatsApp()">Confirm Date ❤️</button>
+</div>
+
+</div>
+
+<script>
+let currentPage=0, selectedTime="", selectedFoods=[];
+
+function nextPage(){
+document.getElementById("page"+currentPage).classList.remove("active");
+currentPage++;
+document.getElementById("page"+currentPage).classList.add("active");
+}
+
+function selectTime(btn,time){
+selectedTime=time;
+document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));
+btn.classList.add("selected");
+}
+
+function toggleFood(btn,food){
+btn.classList.toggle("selected");
+if(selectedFoods.includes(food)){
+selectedFoods=selectedFoods.filter(f=>f!==food);
+}else selectedFoods.push(food);
+}
+
+function goToFoodPage(){
+if(!selectedTime){alert("Please select a time ❤️");return;}
+nextPage();
+}
+
+function finishDate(){
+document.getElementById("page4").classList.remove("active");
+document.getElementById("page5").classList.add("active");
+document.getElementById("showDate").innerText=document.getElementById("date").value;
+document.getElementById("showTime").innerText=selectedTime;
+document.getElementById("showFood").innerText=selectedFoods.join(", ") || "Surprise Me ❤️";
+confetti();
+}
+
+function sendWhatsApp(){
+let msg=`Hi Sanket ❤️
+
+I accepted your date invitation.
+
+Date: ${document.getElementById('date').value}
+Time: ${selectedTime}
+Food: ${selectedFoods.join(", ") || "Surprise Me ❤️"}
+
+Can't wait 😊`;
+window.open("https://wa.me/917076311750?text="+encodeURIComponent(msg));
+}
+
+const noBtn=document.getElementById("noBtn");
+function move(){
+noBtn.style.transform=`translate(${Math.random()*220-110}px,${Math.random()*120-60}px)`;
+}
+noBtn.addEventListener("mouseover",move);
+noBtn.addEventListener("click",move);
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(20+Math.random()*20)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},500);
+
+function confetti(){
+for(let i=0;i<120;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),4000);
+}
+}
+</script>
+</body>
+</html>
